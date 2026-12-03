@@ -85,7 +85,8 @@ if (APPLY_NEW && found.length) {
       u: /^https?:\/\//.test(f.url || '') ? f.url : null,
       note: (f.relevance || 'Found by the automated sweep.') +
             ' — ADDED AUTOMATICALLY, NOT YET REVIEWED. Confirm dates, cost and category on the organiser site, then set the relevance tier.',
-      needsReview: true
+      needsReview: true,
+      addedAt: new Date().toISOString().slice(0, 10)
     };
     events.push(e);
     existing.add(norm(f.name));

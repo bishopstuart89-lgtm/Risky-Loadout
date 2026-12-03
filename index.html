@@ -88,6 +88,8 @@
   td.sel,th.sel{width:34px;padding-left:11px;padding-right:0}
   td.sel input,th.sel input{width:15px;height:15px;accent-color:var(--rail);cursor:pointer;margin:1px 0 0}
   tbody tr.gone td.ev,tbody tr.gone td.lo,tbody tr.gone td.co,tbody tr.gone td.no{opacity:.55}
+  .pill.new{background:var(--signal);color:#2b1d00;border:1px solid var(--signal);font-weight:600}
+  tbody tr.fresh td.ev{box-shadow:inset 3px 0 0 var(--signal)}
   .pill.past{background:rgba(101,120,140,.16);color:var(--muted);border:1px solid rgba(101,120,140,.35)}
   tbody tr.picked{background:#FFFBF1}
   tbody tr.picked:hover{background:#FFF7E4}
@@ -177,6 +179,8 @@
       <label class="chk"><input type="checkbox" id="selOnly"> Selected only</label></div>
     <div class="field"><label>&nbsp;</label>
       <label class="chk"><input type="checkbox" id="showPast"> Show past</label></div>
+    <div class="field"><label>&nbsp;</label>
+      <label class="chk"><input type="checkbox" id="newOnly"> Needs review</label></div>
     <div class="field"><label>&nbsp;</label><button class="ghost" id="csv">Export all shown</button></div>
     <span class="count" id="count"></span>
   </div>
@@ -284,6 +288,8 @@ async function loadVerification(){
 
 /* ---------------- render ---------------- */
 const pastPill = '<span class="pill past">Past</span>';
+// Auto-added by the weekly sweep and not yet confirmed by a human.
+const isNew = e => Boolean(e.needsReview);
 const stPill = st => st==='ok' ? '<span class="pill ok">Dates confirmed</span>'
                   : st==='warn'? '<span class="pill warn">Dates disputed</span>'
                   :              '<span class="pill tbc">Dates TBC</span>';
@@ -322,6 +328,7 @@ function filtered(){
     if(q && !(e.n+' '+e.c+' '+e.note+' '+e.cost).toLowerCase().includes(q)) return false;
     if($('#selOnly').checked && !selected.has(e.id)) return false;
     if(!$('#showPast').checked && isPast(e)) return false;
+    if($('#newOnly').checked && !isNew(e)) return false;
     return true;
   });
 }
@@ -332,9 +339,10 @@ function rowHtml(e){
     : `${esc(e.n)} <a href="${findLink(e)}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:10px">find&nbsp;↗</a>`;
   const ch = changes[e.id] ? `<span class="chg"><b>Checked ${esc(changes[e.id].when)}</b>${esc(changes[e.id].text)}</span>` : '';
   const on = selected.has(e.id);
-  return `<tr class="${[on?'picked':'',isPast(e)?'gone':''].filter(Boolean).join(' ')}" data-id="${e.id}">
+  return `<tr class="${[on?'picked':'',isPast(e)?'gone':'',isNew(e)?'fresh':''].filter(Boolean).join(' ')}" data-id="${e.id}">
     <td class="sel"><input type="checkbox" data-pick="${e.id}" ${on?'checked':''} aria-label="Select ${esc(e.n)}"></td>
-    <td class="ev">${link}${e.t===1?' <span class="pill t1">Shortlist</span>':''}</td>
+    <td class="ev">${link}${e.t===1?' <span class="pill t1">Shortlist</span>':''}${
+      isNew(e)?' <span class="pill new" title="Added automatically'+(e.addedAt?' on '+esc(e.addedAt):'')+' — not yet reviewed">New</span>':''}</td>
     <td class="dt">${esc(e.d)}<br>${isPast(e)?pastPill:stPill(e.st)}</td>
     <td class="lo">${esc(e.c)}</td><td class="co">${esc(e.cost)}</td>
     <td class="no">${esc(e.note)}${ch}</td></tr>`;
@@ -347,8 +355,10 @@ function render(){
   if(!EVENTS.length) return;
   const rows = filtered(), sort = $('#sort').value;
   const hidden = $('#showPast').checked ? 0 : EVENTS.filter(isPast).length;
+  const fresh = EVENTS.filter(e=>isNew(e) && !isPast(e)).length;
   $('#count').textContent = rows.length+' of '+(EVENTS.length-hidden)+' upcoming'+
-    (hidden?'  ·  '+hidden+' past hidden':'');
+    (hidden?'  ·  '+hidden+' past hidden':'')+
+    (fresh?'  ·  '+fresh+' new':'');
   if(sort==='cat'){
     $('#groups').innerHTML = Object.keys(CATS).map(k=>{
       const r = rows.filter(e=>e.cat===k); if(!r.length) return '';
@@ -370,7 +380,7 @@ function render(){
 /* ---------------- CSV ---------------- */
 function toCsv(list, filename, planning){
   const q = s => '"'+String(s ?? '').replace(/"/g,'""')+'"';
-  const head = ['Event','Dates','Location','Registration cost','Category','Relevance','Date status','Link','Notes'];
+  const head = ['Event','Dates','Location','Registration cost','Category','Relevance','Date status','Review status','Link','Notes'];
   // The selected export is usually the basis of an attendance request, so it
   // carries empty columns to fill in rather than making you add them by hand.
   if(planning) head.push('Attendee','Est. travel + lodging','Approved by','Decision notes');
@@ -379,6 +389,7 @@ function toCsv(list, filename, planning){
     const row = [e.n, e.d, e.c, e.cost, CATS[e.cat].label,
       e.t===1?'Shortlist':e.t===2?'Relevant':'Reference',
       isPast(e)?'Past':e.st==='ok'?'Confirmed':e.st==='warn'?'Disputed — verify before booking':'Not published',
+      isNew(e)?('Auto-added'+(e.addedAt?' '+e.addedAt:'')+' — not reviewed'):'Reviewed',
       e.u||'', e.note];
     if(planning) row.push('','','','');
     rows.push(row.map(q));
@@ -547,7 +558,7 @@ $('#btnClear').addEventListener('click', async ()=>{
   render(); await loadVerification();
 });
 
-['#q','#cat','#tier','#win','#sort','#selOnly','#showPast'].forEach(s=>$(s).addEventListener('input',render));
+['#q','#cat','#tier','#win','#sort','#selOnly','#showPast','#newOnly'].forEach(s=>$(s).addEventListener('input',render));
 
 $('#groups').addEventListener('change', onGridChange);
 

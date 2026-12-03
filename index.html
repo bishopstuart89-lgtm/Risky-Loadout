@@ -504,6 +504,10 @@ async function runVerify(limit){
       }
     }
 
+    if(done){
+      $('#lastVerified').textContent =
+        new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' (this session)';
+    }
     log('\n'+done+' checked · '+flagged+' flagged · '+failed+' failed.');
     log('These results are not saved. Put anything worth keeping into data/events.json.');
     busy(false, done+' checked · '+flagged+' flagged');

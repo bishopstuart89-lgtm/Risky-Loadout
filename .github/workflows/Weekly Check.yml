@@ -1,0 +1,76 @@
+name: Weekly conference check
+
+on:
+  schedule:
+    # 07:00 UTC every Monday — midnight Pacific, so findings are waiting
+    # at the start of the week. Cron here is always UTC.
+    - cron: '0 7 * * 1'
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify dates and look for new events
+        id: check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CHECK_CAP: '24'
+          APPLY_NEW: 'true'     # append newly found events — additive, safe
+          APPLY_DATES: 'false'  # never rewrite dates unattended
+        run: node scripts/check-events.mjs
+
+      - name: Validate the register still parses
+        run: node scripts/validate-data.mjs
+
+      - name: Open a pull request with the findings
+        if: steps.check.outputs.changes == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: conference-check/${{ github.run_number }}
+          delete-branch: true
+          add-paths: |
+            data/verification.json
+            data/events.json
+          commit-message: "Conference check: ${{ steps.check.outputs.headline }}"
+          title: "Conference check — ${{ steps.check.outputs.headline }}"
+          body: |
+            Automated weekly check of the conference register.
+
+            **Findings:** ${{ steps.check.outputs.headline }}
+
+            **Newly found events have been added to `data/events.json`
+            automatically.** They land as reference tier with unconfirmed dates
+            and a "NOT YET REVIEWED" marker in the note. Confirm each on the
+            organiser's site, set its category and relevance tier, then clear
+            the marker and the `needsReview` flag.
+
+            **Date changes to existing events have NOT been applied.** They are
+            listed in `data/verification.json` under `results`. Apply the ones
+            you agree with by hand.
+
+            Treat every finding as a lead, not a fact. Organisers publish
+            inconsistent dates and the checker will occasionally read an
+            aggregator listing as authoritative. Confirm on the organiser's own
+            site before changing a date somebody might book travel against.
+
+      - name: Commit findings when nothing needs review
+        if: steps.check.outputs.changes != 'true'
+        run: |
+          if [[ -n "$(git status --porcelain data/verification.json)" ]]; then
+            git config user.name  "conference-check"
+            git config user.email "actions@github.com"
+            git add data/verification.json
+            git commit -m "Conference check: no changes detected"
+            git push
+          fi

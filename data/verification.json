@@ -1,0 +1,301 @@
+{
+  "checkedAt": "2026-12-03T19:33:07.061Z",
+  "model": "claude-sonnet-4-6",
+  "applyNew": true,
+  "applyDates": false,
+  "summary": {
+    "checked": 20,
+    "unchanged": 8,
+    "changed": 10,
+    "unclear": 2,
+    "errors": 0,
+    "newCandidates": 8,
+    "autoAdded": 8,
+    "autoUpdated": 0
+  },
+  "results": [
+    {
+      "id": "e26",
+      "name": "TRB Annual Meeting 2027",
+      "status": "changed",
+      "dates": "10–14 Jan 2027, Washington, DC",
+      "cost": "General Registration: $1,225 (early bird) / $1,520 (standard) / $1,570 (onsite); One-Day: $735 / $915 / $945",
+      "source": "https://www.trb.org/AnnualMeeting/Registration.aspx",
+      "note": "Dates and city confirmed correct; cost now published (no longer 'autumn TBD'). Govt category not separately listed in results."
+    },
+    {
+      "id": "e20",
+      "name": "APTA Marketing, Communications & CX Workshop 2027",
+      "status": "same",
+      "dates": "February 21–24, 2027, Houston, TX",
+      "cost": "Not published",
+      "source": "https://www.apta.com/event/mcx-workshop/",
+      "note": "Registration open per APTA site but no attendee pricing listed; cost confirmed not published."
+    },
+    {
+      "id": "e46",
+      "name": "RailTech Europe 2027",
+      "status": "changed",
+      "dates": "2–4 Mar 2027 (conference 2 Mar, exhibition 3–4 Mar), Jaarbeurs Utrecht, Netherlands",
+      "cost": "Exhibition: free (€0); Conference: €395",
+      "source": "https://www.railtech-europe.com/registration/",
+      "note": "Event spans 3 days (2–4 Mar); recorded dates missed conference day on 2 Mar. Conference ticket is €395, not unpriced."
+    },
+    {
+      "id": "e3",
+      "name": "Transport Ticketing Global 2027",
+      "status": "same",
+      "dates": "16–17 Mar 2027",
+      "cost": "Free for operators, authorities and governments",
+      "source": "https://www.transport-ticketing.com/faq",
+      "note": ""
+    },
+    {
+      "id": "e34",
+      "name": "CALACT Spring Conference & Expo 2027",
+      "status": "changed",
+      "dates": "May 3–6, 2027",
+      "cost": "Not published",
+      "source": "https://calact.org/conference-schedule/",
+      "note": "Dates now confirmed as May 3–6, 2027; venue is Hilton, Santa Barbara, CA — not TBC."
+    },
+    {
+      "id": "e32",
+      "name": "California Passenger Rail Summit 2027",
+      "status": "unclear",
+      "dates": "Spring 2027 (specific dates TBC)",
+      "cost": "Not published",
+      "source": "https://californiapassengerrailsummit.com/",
+      "note": "Organiser site confirms Spring 2027 but no specific dates, venue, or cost yet published."
+    },
+    {
+      "id": "e12",
+      "name": "The Rise of IoT, AI & Data in Rail 2027",
+      "status": "changed",
+      "dates": "4–5 May 2027",
+      "cost": "£495–£1,595 (operator/authority rate £495; supplier rate £1,595; early-bird rates available)",
+      "source": "https://www.iotandbigdatainrail.com/register.php",
+      "note": "Dates now confirmed as 4–5 May 2027; registration pricing published on organiser site."
+    },
+    {
+      "id": "e33",
+      "name": "CTA Spring Legislative Conference 2027",
+      "status": "changed",
+      "dates": "May 20, 2027 (Thursday)",
+      "cost": "Not published",
+      "source": "https://caltransit.org/Events/Annual-Conferences/Spring-Legislative-Conference",
+      "note": "Specific date now confirmed as May 20, 2027; cost still not published on organiser's site."
+    },
+    {
+      "id": "e23",
+      "name": "APTA Rail Conference 2027",
+      "status": "same",
+      "dates": "June 6–9, 2027, Marriott St. Louis Grand, St. Louis, MO",
+      "cost": "Not published",
+      "source": "https://www.apta.com/events/future-events/",
+      "note": "Dates and venue confirmed by APTA official site; registration cost not yet published."
+    },
+    {
+      "id": "e50",
+      "name": "UITP Summit 2027",
+      "status": "changed",
+      "dates": "14–17 Jun 2027, Hamburg Messe, Germany",
+      "cost": "Passes not yet available; mailing list sign-up only",
+      "source": "https://www.uitpsummit.org/hamburg2027/",
+      "note": "Organiser confirms 14–17 Jun; the '13–16 Jun' variant is unverified. Cost still unreleased."
+    },
+    {
+      "id": "e1",
+      "name": "APTAtech 2027",
+      "status": "changed",
+      "dates": "8–11 Aug 2027, San Diego, CA (Manchester Grand Hyatt)",
+      "cost": "Not yet published",
+      "source": "https://www.apta.com/event/aptatech/",
+      "note": "Location now confirmed as San Diego, CA; cost still not published."
+    },
+    {
+      "id": "e76",
+      "name": "InnoTrans Asia 2027",
+      "status": "same",
+      "dates": "7–9 Sep 2027, Singapore EXPO",
+      "cost": "Visitor rates not published; exhibitor organiser registration fee USD 790 (per s-ge.com)",
+      "source": "https://www.innotrans.de/en/press/press-release/news_32512.html",
+      "note": "Dates and venue confirmed. Visitor pricing still not published; USD 790 is an exhibitor fee."
+    },
+    {
+      "id": "e18",
+      "name": "APTA TRANSform Conference 2027",
+      "status": "same",
+      "dates": "26–29 Sep 2027",
+      "cost": "Not yet published",
+      "source": "https://www.apta.com/events/future-events/",
+      "note": ""
+    },
+    {
+      "id": "e79",
+      "name": "California Transit Association 62nd Fall Conference & Expo",
+      "status": "same",
+      "dates": "November 17–20, 2027",
+      "cost": "Registration opens spring 2027",
+      "source": "https://caltransit.org/Events/Annual-Conferences/Fall-Conference-Expo",
+      "note": ""
+    },
+    {
+      "id": "e54",
+      "name": "Rail Live! 2027",
+      "status": "same",
+      "dates": "24–26 Nov 2027, IFEMA Madrid, Spain",
+      "cost": "Free tickets available",
+      "source": "https://www.terrapinn.com/conference/rail-live/index.stm",
+      "note": ""
+    },
+    {
+      "id": "e5",
+      "name": "IT-TRANS 2028",
+      "status": "same",
+      "dates": "1–2 Feb 2028",
+      "cost": "Not yet published",
+      "source": "https://www.it-trans.org/en",
+      "note": "Organiser's site confirms 1–2 Feb 2028, Karlsruhe; no registration cost published. Some aggregators incorrectly list 8–9 Mar 2028."
+    },
+    {
+      "id": "e6",
+      "name": "Visa Payments Forum 2026",
+      "status": "changed",
+      "dates": "June 9–11, 2026",
+      "cost": "Invitation/client-based (registration on request; no public pricing found)",
+      "source": "https://moscone.com/events/visa-payments-forum-vpf-2026",
+      "note": "Dates now published as June 9–11, 2026; location and cost model unchanged."
+    },
+    {
+      "id": "e65",
+      "name": "Railway Interchange",
+      "status": "changed",
+      "dates": "May 16–18, 2028",
+      "cost": "Not published (2028-specific pricing not yet listed; 2027 rates range from $0–$550 depending on category)",
+      "source": "https://railwayinterchange.org/about/",
+      "note": "Event confirmed for 2028 in Milwaukee, WI; cadence is now annual/near-annual, not strictly biennial."
+    },
+    {
+      "id": "e80",
+      "name": "InnoTrans 2028",
+      "status": "changed",
+      "dates": "19–22 September 2028",
+      "cost": "Not yet published",
+      "source": "https://www.innotrans.de/en",
+      "note": "Dates now confirmed as 19–22 Sep 2028; location unchanged. Ticket pricing for 2028 not yet announced on official site."
+    },
+    {
+      "id": "e81",
+      "name": "Contactless Payments for Transit US 2027",
+      "status": "unclear",
+      "dates": "Not announced",
+      "cost": "Not published",
+      "source": "https://web.cvent.com/event/fa023d02-d137-4ebf-8db9-fff76e2709be/summary",
+      "note": "Only 2026 edition (Oct 21–22, San Francisco) found; 2027 edition not yet announced by organiser."
+    }
+  ],
+  "newCandidates": [
+    {
+      "name": "Rail Automation Summit 2027",
+      "startDate": "2027-03-09",
+      "endDate": "2027-03-09",
+      "dates": "9 Mar 2027",
+      "location": "Copenhagen, Denmark",
+      "cost": "Not published",
+      "url": "https://rail-automation-summit.com/",
+      "region": "europe",
+      "relevance": "Covers ATO, GoA1–4 and driverless heavy rail, directly applicable to onboard systems integration and operations planning for a modernising intercity agency."
+    },
+    {
+      "name": "13th Annual Rail Cybersecurity Summit 2027",
+      "startDate": "2027-03-09",
+      "endDate": "2027-03-10",
+      "dates": "9–10 Mar 2027",
+      "location": "The Cumberland Hotel, London, UK",
+      "cost": "Not published",
+      "url": "https://cybersenate.com/rail-cyber-security/",
+      "region": "europe",
+      "relevance": "Addresses OT security, NIS2 compliance and connected rolling-stock cyber resilience — critical for protecting open-loop contactless fare systems and onboard Wi-Fi networks."
+    },
+    {
+      "name": "Railway Interchange 2027",
+      "startDate": "2027-05-25",
+      "endDate": "2027-05-27",
+      "dates": "25–27 May 2027",
+      "location": "Indiana Convention Center, Indianapolis, IN",
+      "cost": "Not published",
+      "url": "https://railwayinterchange.org/",
+      "region": "na",
+      "relevance": "North America's largest railroad conference and exhibition, offering technology, operations and supply-chain sessions directly relevant to a US intercity passenger rail agency."
+    },
+    {
+      "name": "UK Rail 2027",
+      "startDate": "2027-05-12",
+      "endDate": "2027-05-13",
+      "dates": "12–13 May 2027",
+      "location": "NEC Birmingham, UK",
+      "cost": "Free to attend",
+      "url": "https://www.terrapinn.com/exhibition/uk-rail/index.stm",
+      "region": "europe",
+      "relevance": "Free-to-attend exhibition and conference covering ticketing, cybersecurity, AI, digital solutions and connectivity — useful benchmarking for open-loop fare and Wi-Fi deployments."
+    },
+    {
+      "name": "Rail Business Days 2027",
+      "startDate": "2027-06-08",
+      "endDate": "2027-06-10",
+      "dates": "8–10 Jun 2027",
+      "location": "Trojhalí Karolina, Ostrava, Czech Republic",
+      "cost": "Not published",
+      "url": "https://railbusinessdays.cz/en",
+      "region": "europe",
+      "relevance": "International rail exhibition and conference highlighting European rail technology and digital innovation, relevant for benchmarking fare-collection and connectivity solutions."
+    },
+    {
+      "name": "Asia Pacific Rail 2027",
+      "startDate": "2027-05-05",
+      "endDate": "2027-05-06",
+      "dates": "5–6 May 2027",
+      "location": "BITEC, Bangkok, Thailand",
+      "cost": "Not published",
+      "url": "https://www.terrapinn.com/exhibition/asia-pacific-rail/index.stm",
+      "region": "row",
+      "relevance": "Asia's leading rail trade show covering metro, mainline and high-speed rail technology, including ticketing, passenger experience and digital operations applicable to US intercity context."
+    },
+    {
+      "name": "NT Expo 2027",
+      "startDate": "2027-10-19",
+      "endDate": "2027-10-21",
+      "dates": "19–21 Oct 2027",
+      "location": "Parque Anhembi, São Paulo, Brazil",
+      "cost": "Not published",
+      "url": "https://www.ntexpo.com.br/en/",
+      "region": "row",
+      "relevance": "Latin America's largest rail conference and exhibition; offers intelligence on fare-collection modernisation and operational technology deployments in emerging rail markets."
+    },
+    {
+      "name": "AusRAIL PLUS 2027",
+      "startDate": "2027-11-22",
+      "endDate": "2027-11-25",
+      "dates": "22–25 Nov 2027",
+      "location": "Sydney, Australia",
+      "cost": "Not published",
+      "url": "https://www.ausrail.com",
+      "region": "row",
+      "relevance": "Biennial Australasian national rail showcase covering digital rail, ticketing systems and passenger experience — Australia is a world leader in open-loop contactless transit payments."
+    }
+  ],
+  "applied": {
+    "added": [
+      "Rail Automation Summit 2027",
+      "13th Annual Rail Cybersecurity Summit 2027",
+      "Railway Interchange 2027",
+      "UK Rail 2027",
+      "Rail Business Days 2027",
+      "Asia Pacific Rail 2027",
+      "NT Expo 2027",
+      "AusRAIL PLUS 2027"
+    ],
+    "updated": []
+  }
+}
